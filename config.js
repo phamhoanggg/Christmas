@@ -36,37 +36,37 @@ const INVITATION_CONFIG = {
   message:
     "Giáng Sinh năm nay, giữa bầu trời đêm đông se lạnh và ánh đèn vàng lấp lánh, điều Santa mong muốn nhất là được nắm tay Công chúa tận hưởng một buổi tối thật ấm áp và đáng nhớ. Công chúa hãy chọn một điểm hẹn mà mình thích nhất bên dưới nhé!",
 
-  // 3 LỰA CHỌN ĐỊA ĐIỂM — Thay tên, địa chỉ và mô tả thật của bạn tại đây
+  // 3 LỰA CHỌN ĐỊA ĐIỂM
   venues: [
     {
       id: "option-1",
       tag: "Lựa chọn 01",
       icon: "candle",
-      name: "Địa điểm 1 (Đang cập nhật)",
-      vibe: "Lãng mạn • Ánh nến & rượu vang",
-      address: "Địa chỉ sẽ được Santa cập nhật sau",
+      name: "CTaste Restaurant — Classyc Hàng Thùng",
+      vibe: "Tầng 10 Phố Cổ • Ánh nến & ẩm thực tinh tế",
+      address: "Tầng 10, Classyc Hotel, 07–09 Hàng Thùng, Hoàn Kiếm, Hà Nội",
       description:
-        "Không gian ấm cúng dưới ánh nến vàng dịu nhẹ, nhạc Giáng Sinh du dương và thực đơn Âu tinh tế.",
+        "Không gian sang trọng trên cao giữa lòng Phố Cổ, ánh đèn vàng ấm áp và thực đơn tối lãng mạn cho đêm Giáng Sinh.",
     },
     {
       id: "option-2",
       tag: "Lựa chọn 02",
       icon: "star",
-      name: "Địa điểm 2 (Đang cập nhật)",
-      vibe: "Ngắm phố đêm • Lung linh ánh đèn",
-      address: "Địa chỉ sẽ được Santa cập nhật sau",
+      name: "Maison Sens",
+      vibe: "Biệt thự Pháp cổ • Buffet thịnh soạn & lung linh",
+      address: "61 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội",
       description:
-        "Góc nhìn trên cao lung linh sắc đèn đêm đông, gió se lạnh vừa đủ để ngồi sát bên nhau hơn.",
+        "Không gian biệt thự cổ điển rực rỡ sắc lễ hội với tiệc buffet đa dạng từ hải sản đến món Âu – Á hấp dẫn.",
     },
     {
       id: "option-3",
       tag: "Lựa chọn 03",
       icon: "tree",
-      name: "Địa điểm 3 (Đang cập nhật)",
-      vibe: "Ấm áp • Riêng tư & ngọt ngào",
-      address: "Địa chỉ sẽ được Santa cập nhật sau",
+      name: "Nấu ăn tại nhà",
+      vibe: "Ấm áp • Riêng tư chỉ hai chúng ta",
+      address: "Góc bếp nhỏ ấm cúng của hai đứa",
       description:
-        "Một góc nhỏ ngập tràn không khí lễ hội với cây thông lấp lánh, cacao nóng và những câu chuyện không hồi kết.",
+        "Cùng nhau đi chợ, tự tay nấu những món cả hai thích, mở nhạc Noel nhẹ nhàng và tận hưởng một buổi tối thật bình yên.",
     },
   ],
 };
