@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Mời Giáng Sinh • Santa & Công chúa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Canvas tuyết rơi & ánh sao lấp lánh -->
+  <canvas id="winter-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ánh trăng và quầng sáng ấm -->
+  <div class="ambient-glow glow-moon" aria-hidden="true"></div>
+  <div class="ambient-glow glow-warm-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-warm-right" aria-hidden="true"></div>
+
+  <!-- Dây đèn vàng lấp lánh phía trên -->
+  <div class="fairy-lights" aria-hidden="true">
+    <svg class="fairy-wire" viewBox="0 0 1200 70" preserveAspectRatio="none">
+      <path d="M0,10 Q150,55 300,18 T600,22 T900,18 T1200,12" fill="none" stroke="rgba(245, 208, 122, 0.35)"
+        stroke-width="1.5" />
+    </svg>
+    <div class="bulbs" id="fairy-bulbs"></div>
+  </div>
+
+  <!-- Nút bật/tắt nhạc hộp âm Giáng Sinh -->
+  <button id="music-toggle" class="music-btn" type="button" aria-label="Bật hoặc tắt nhạc Giáng Sinh"
+    title="Nhạc hộp âm Giáng Sinh">
+    <span class="music-icon" id="music-icon">♪</span>
+    <span class="music-label" id="music-label">Nhạc: Tắt</span>
+  </button>
+
+  <!-- MÀN HÌNH 1: PHONG BÌ THIỆP MỜI -->
+  <main class="stage">
+    <section id="envelope-screen" class="envelope-screen is-active">
+      <div class="envelope-wrapper" id="open-envelope-btn" role="button" tabindex="0"
+        aria-label="Mở thiệp mời Giáng Sinh">
+        <div class="envelope-glow"></div>
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-peek">
+            <span class="peek-ornament">✦ MERRY CHRISTMAS 2026 ✦</span>
+          </div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+
+          <!-- Cành lá thông & quả tầm gửi nhỏ sau dấu sáp -->
+          <div class="envelope-holly" aria-hidden="true">
+            <svg viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 34 C42 20, 22 18, 10 28 C22 36, 40 40, 58 34 Z" fill="#1e6b43" stroke="#9be0b5"
+                stroke-opacity="0.35" stroke-width="1" />
+              <path d="M58 34 C46 42, 30 48, 18 46 C28 36, 42 32, 58 34 Z" fill="#155233" />
+              <path d="M62 34 C78 20, 98 18, 110 28 C98 36, 80 40, 62 34 Z" fill="#1e6b43" stroke="#9be0b5"
+                stroke-opacity="0.35" stroke-width="1" />
+              <path d="M62 34 C74 42, 90 48, 102 46 C92 36, 78 32, 62 34 Z" fill="#155233" />
+              <circle cx="38" cy="24" r="3.2" fill="#e53945" />
+              <circle cx="82" cy="24" r="3.2" fill="#e53945" />
+              <circle cx="37" cy="23" r="1" fill="#ffc4c8" />
+              <circle cx="81" cy="23" r="1" fill="#ffc4c8" />
+            </svg>
+          </div>
+
+          <!-- Dấu sáp vàng kim -->
+          <div class="wax-seal">
+            <div class="wax-seal-inner">
+              <span class="seal-monogram">H ♥ A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-caption">
+          <p class="caption-eyebrow">24 • 12 • 2026</p>
+          <h1 class="caption-title" id="env-title">Thiệp Mời Đêm Giáng Sinh</h1>
+          <p class="caption-sub" id="env-sub">Gửi riêng Công chúa của Santa</p>
+          <span class="tap-hint">
+            <span class="sparkle">✦</span> Chạm để mở thiệp <span class="sparkle">✦</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: NỘI DUNG THIỆP MỜI -->
+    <section id="card-screen" class="card-screen" aria-hidden="true">
+      <article class="invitation-card">
+        <!-- Hoa văn góc vàng kim -->
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
+
+        <header class="card-header">
+          <div class="crest" aria-hidden="true">
+            <span class="crest-line"></span>
+            <span class="crest-star">❄</span>
+            <span class="crest-line"></span>
+          </div>
+          <p class="eyebrow">Christmas Eve Invitation</p>
+          <h1 class="card-title">Đêm Giáng Sinh<br /><em>Của Hai Chúng Ta</em></h1>
+        </header>
+
+        <div class="letter-body">
+          <p class="greeting" id="card-greeting">Gửi Công chúa,</p>
+          <p class="message" id="card-message"></p>
+        </div>
+
+        <!-- Thông tin Ngày & Giờ -->
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-icon" aria-hidden="true">🗓️</span>
+            <span class="detail-label">Thời gian</span>
+            <strong class="detail-value" id="detail-date">Thứ Năm, 24/12/2026</strong>
+            <span class="detail-sub" id="detail-date-sub">Đêm Giáng Sinh</span>
+          </div>
+          <div class="detail-divider" aria-hidden="true"></div>
+          <div class="detail-item">
+            <span class="detail-icon" aria-hidden="true">🕰️</span>
+            <span class="detail-label">Giờ hẹn</span>
+            <strong class="detail-value" id="detail-time">19:00</strong>
+            <span class="detail-sub" id="detail-time-sub">Santa sẽ đến đón</span>
+          </div>
+        </div>
+
+        <!-- Đếm ngược tới đêm Giáng Sinh -->
+        <div class="countdown-box" id="countdown-box">
+          <p class="countdown-title">Đếm ngược đến buổi hẹn của chúng ta</p>
+          <div class="countdown-grid">
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-days">00</span>
+              <span class="cd-lbl">Ngày</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-lbl">Giờ</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-mins">00</span>
+              <span class="cd-lbl">Phút</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-secs">00</span>
+              <span class="cd-lbl">Giây</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Lựa chọn địa điểm -->
+        <div class="venues-section">
+          <div class="section-heading">
+            <span class="heading-ornament">✦</span>
+            <h2>Chọn Điểm Hẹn Yêu Thích</h2>
+            <span class="heading-ornament">✦</span>
+          </div>
+          <p class="section-sub">
+            Santa đã chuẩn bị sẵn 3 gợi ý, Công chúa hãy chọn 1 nơi khiến mình rung động nhất nhé:
+          </p>
+
+          <div class="venues-list" id="venues-list" role="radiogroup" aria-label="Chọn địa điểm hẹn hò Giáng Sinh">
+            <!-- Render động từ config.js -->
+          </div>
+        </div>
+
+        <!-- Lời nhắn thêm -->
+        <div class="note-section">
+          <label for="princess-note" class="note-label">
+            Lời nhắn nhỏ gửi Santa <span>(không bắt buộc)</span>
+          </label>
+          <textarea id="princess-note" rows="2"
+            placeholder="Ví dụ: Công chúa muốn ăn món gì, hoặc nhắc Santa điều gì đó..."></textarea>
+        </div>
+
+        <!-- Nút xác nhận -->
+        <div class="cta-wrap">
+          <p class="form-hint" id="form-hint" role="alert"></p>
+          <button type="button" id="confirm-btn" class="primary-btn">
+            <span>Công chúa đồng ý đi cùng Santa</span>
+            <span class="btn-sparkle" aria-hidden="true">✦</span>
+          </button>
+        </div>
+
+        <footer class="card-footer">
+          <p class="signature-label">Chờ câu trả lời từ Công chúa,</p>
+          <p class="signature" id="card-signature">Santa của em</p>
+        </footer>
+      </article>
+    </section>
+
+    <!-- MÀN HÌNH 3: VÉ HẸN HÒ XÁC NHẬN -->
+    <section id="ticket-screen" class="ticket-screen" aria-hidden="true">
+      <div class="ticket-card">
+        <div class="ticket-badge">✦ LỜI MỜI ĐÃ ĐƯỢC CHẤP NHẬN ✦</div>
+        <h2 class="ticket-title">Hẹn Gặp Công Chúa<br /><em>Đêm Giáng Sinh!</em></h2>
+        <p class="ticket-intro">
+          Santa đã ghi lại điểm hẹn rồi. Chuẩn bị thật xinh đẹp và ấm áp nhé!
+        </p>
+
+        <div class="ticket-stub">
+          <div class="ticket-row">
+            <span class="t-label">Khách mời đặc biệt</span>
+            <strong class="t-value" id="t-recipient">Công chúa</strong>
+          </div>
+          <div class="ticket-row">
+            <span class="t-label">Người đưa đón</span>
+            <strong class="t-value" id="t-sender">Santa</strong>
+          </div>
+          <div class="ticket-row">
+            <span class="t-label">Thời gian</span>
+            <strong class="t-value" id="t-datetime">19:00 • 24/12/2026</strong>
+          </div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-venue-highlight">
+            <span class="t-label">Điểm hẹn Công chúa đã chọn</span>
+            <strong class="t-venue-name" id="t-venue-name">—</strong>
+            <span class="t-venue-addr" id="t-venue-addr">—</span>
+          </div>
+          <div class="ticket-note-wrap" id="t-note-wrap" hidden>
+            <span class="t-label">Lời nhắn cho Santa</span>
+            <p class="t-note" id="t-note"></p>
+          </div>
+        </div>
+
+        <div class="ticket-actions">
+          <button type="button" id="send-telegram-btn" class="primary-btn">
+            <span>Gửi qua Telegram cho Santa</span>
+          </button>
+          <button type="button" id="copy-reply-btn" class="secondary-btn">
+            Sao chép tin nhắn
+          </button>
+          <button type="button" id="change-choice-btn" class="secondary-btn">
+            Đổi lại lựa chọn địa điểm
+          </button>
+        </div>
+        <p class="copy-toast" id="copy-toast" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
