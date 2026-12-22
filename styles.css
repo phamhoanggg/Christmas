@@ -29,6 +29,12 @@ body {
   background: radial-gradient(circle at 50% 0%, #152d5c 0%, #0a1630 48%, #040915 100%);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 /* Canvas tuyết & sao */
@@ -122,8 +128,8 @@ body {
 /* Nút nhạc */
 .music-btn {
   position: fixed;
-  top: 18px;
-  right: 18px;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
   z-index: 20;
   display: inline-flex;
   align-items: center;
@@ -168,10 +174,11 @@ body {
   position: relative;
   z-index: 5;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 76px 18px 48px;
+  padding: calc(76px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
 }
 
 /* =========================================================
@@ -1135,11 +1142,50 @@ textarea:focus {
   }
 }
 
-/* Responsive mobile */
+/* Responsive cho mọi kích thước màn hình */
+@media (min-width: 768px) {
+  .card-screen,
+  .ticket-screen {
+    max-width: 680px;
+  }
+}
+
 @media (max-width: 520px) {
+  .stage {
+    padding: calc(64px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .music-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .invitation-card,
+  .ticket-card {
+    border-radius: 20px;
+    padding: 24px 16px;
+  }
+
+  .corner {
+    width: 18px;
+    height: 18px;
+  }
+
+  .corner-tl { top: 10px; left: 10px; }
+  .corner-tr { top: 10px; right: 10px; }
+  .corner-bl { bottom: 10px; left: 10px; }
+  .corner-br { bottom: 10px; right: 10px; }
+
+  .message {
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+
   .details-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+    padding: 16px 14px;
   }
 
   .detail-divider {
@@ -1147,6 +1193,10 @@ textarea:focus {
     height: 1px;
     margin: 0 auto;
     background: linear-gradient(90deg, transparent, rgba(244, 206, 122, 0.45), transparent);
+  }
+
+  .cd-unit {
+    min-width: 46px;
   }
 
   .venue-card {
@@ -1159,5 +1209,99 @@ textarea:focus {
     width: 38px;
     height: 38px;
     font-size: 18px;
+  }
+
+  .venue-name {
+    font-size: 19px;
+  }
+
+  .primary-btn {
+    font-size: 14.5px;
+    padding: 14px 18px;
+  }
+
+  .ticket-stub {
+    padding: 18px 15px;
+  }
+
+  .ticket-row {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .envelope {
+    width: 266px;
+    height: 178px;
+  }
+
+  .envelope-flap {
+    height: 98px;
+  }
+
+  .wax-seal,
+  .envelope-holly {
+    top: 76px;
+  }
+
+  .wax-seal {
+    width: 54px;
+    height: 54px;
+  }
+
+  .wax-seal-inner {
+    width: 42px;
+    height: 42px;
+  }
+
+  .envelope-holly {
+    width: 102px;
+    height: 50px;
+  }
+
+  .countdown-grid {
+    gap: 6px;
+  }
+
+  .cd-unit {
+    min-width: 40px;
+  }
+
+  .venue-card {
+    grid-template-columns: 34px 1fr 20px;
+    padding: 13px 11px;
+    gap: 9px;
+  }
+
+  .venue-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 640px) and (orientation: landscape) {
+  .stage {
+    padding-top: 58px;
+    padding-bottom: 28px;
+  }
+
+  .envelope-wrapper {
+    gap: 18px;
+  }
+
+  .envelope {
+    width: 280px;
+    height: 184px;
+  }
+
+  .envelope-flap {
+    height: 100px;
+  }
+
+  .wax-seal,
+  .envelope-holly {
+    top: 78px;
   }
 }
