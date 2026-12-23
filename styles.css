@@ -252,7 +252,7 @@ button,
   left: 16px;
   right: 16px;
   top: 22px;
-  height: 166px;
+  bottom: 12px;
   border-radius: 10px;
   background: linear-gradient(180deg, #fffaf0 0%, #f3e4c3 100%);
   border: 1px solid rgba(212, 168, 83, 0.45);
@@ -307,12 +307,32 @@ button,
   left: 0;
   right: 0;
   height: 116px;
+  border-top-left-radius: 13px;
+  border-top-right-radius: 13px;
   background: linear-gradient(180deg, #1e3d7a 0%, #122752 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.2s;
   z-index: 4;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.envelope-holly {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 60px;
+  z-index: 5;
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.35s ease;
+}
+
+.envelope-holly svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .wax-seal {
@@ -327,7 +347,7 @@ button,
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 217, 118, 0.42);
   display: grid;
   place-items: center;
-  z-index: 5;
+  z-index: 6;
   transition: transform 0.4s ease, opacity 0.35s ease;
 }
 
@@ -345,7 +365,9 @@ button,
   font-size: 14px;
   font-weight: 700;
   color: #4f3206;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 /* Hiệu ứng mở phong bì chuẩn lớp (nắp lật ra sau, thư trồi lên phía trước nắp) */
@@ -356,6 +378,11 @@ button,
 
 .envelope-wrapper.is-opening .wax-seal {
   transform: translate(-50%, -50%) scale(1.25);
+  opacity: 0;
+}
+
+.envelope-wrapper.is-opening .envelope-holly {
+  transform: translate(-50%, -50%) scale(1.15);
   opacity: 0;
 }
 
@@ -455,6 +482,7 @@ button,
   border-color: rgba(244, 206, 122, 0.65);
   border-style: solid;
   pointer-events: none;
+  z-index: 2;
 }
 
 .corner-tl {
@@ -637,7 +665,7 @@ button,
   animation: cardShimmerSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
 }
 
-.invitation-card>* {
+.invitation-card > :not(.corner) {
   position: relative;
   z-index: 1;
 }
@@ -768,6 +796,7 @@ button,
   font-size: clamp(24px, 5vw, 29px);
   color: var(--gold-bright);
   font-weight: 600;
+  text-align: center;
 }
 
 .heading-ornament {
@@ -1255,6 +1284,15 @@ textarea:focus {
     height: 42px;
   }
 
+  .seal-monogram {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .envelope-wrapper.is-opening .envelope-letter-peek {
+    transform: translateY(-64px);
+  }
+
   .envelope-holly {
     width: 102px;
     height: 50px;
@@ -1278,6 +1316,13 @@ textarea:focus {
     width: 34px;
     height: 34px;
     font-size: 16px;
+  }
+
+  .ticket-badge {
+    font-size: 9.5px;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    white-space: nowrap;
   }
 }
 
@@ -1303,5 +1348,72 @@ textarea:focus {
   .wax-seal,
   .envelope-holly {
     top: 78px;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .envelope-screen {
+    max-width: 620px;
+  }
+
+  .envelope-wrapper {
+    flex-direction: row;
+    gap: 28px;
+    padding: 6px;
+  }
+
+  .envelope-glow {
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 160px;
+  }
+
+  .envelope {
+    width: 240px;
+    height: 158px;
+    flex-shrink: 0;
+  }
+
+  .envelope-flap {
+    height: 88px;
+  }
+
+  .wax-seal,
+  .envelope-holly {
+    top: 68px;
+  }
+
+  .wax-seal {
+    width: 52px;
+    height: 52px;
+  }
+
+  .wax-seal-inner {
+    width: 40px;
+    height: 40px;
+  }
+
+  .seal-monogram {
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+  }
+
+  .envelope-holly {
+    width: 96px;
+    height: 48px;
+  }
+
+  .envelope-wrapper.is-opening .envelope-letter-peek {
+    transform: translateY(-56px);
+  }
+
+  .caption-title {
+    font-size: 28px;
+  }
+
+  .tap-hint {
+    margin-top: 6px;
+    padding: 7px 16px;
   }
 }
